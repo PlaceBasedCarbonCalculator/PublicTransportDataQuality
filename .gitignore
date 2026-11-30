@@ -1,3 +1,17 @@
+# targets store (caches, can be very large)
+_targets/
+
+# Large local inputs (zone polygons; rebuilt/copied by ensure_zones())
+input/
+
+# GTFS feeds converted by the pipeline (rebuilt from raw data)
+gtfs/
+
+# (data/ is committed here: analysis outputs, published timetables, scrapes)
+
+# Logs
+logs/
+
 # History files
 .Rhistory
 .Rapp.history
@@ -38,7 +52,6 @@ vignettes/*.pdf
 
 # R Environment Variables
 .Renviron
-.env
 
 # pkgdown site
 docs/
@@ -49,7 +62,14 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
-src/*.o
-src/*.so
-src/*.dll
+# Backups of outputs taken before a rebuild (recoverable from git history)
+backups/
+zpv_work/
+__pycache__/
+
+# Over GitHub 100 MB limit; rebuilt by targets
+data/stop_gap/stopfreq_bods_gtfs_1118.Rds
+data/stop_gap/stopfreq_bods_gtfs_nov.Rds
+
+# Environment files
+.env
