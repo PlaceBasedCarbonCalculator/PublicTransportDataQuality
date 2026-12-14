@@ -10,7 +10,9 @@ import os
 import sys
 import zipfile
 
-DATA = "D:/OneDrive - University of Leeds/Data/UK2GTFS"
+DATA = (os.environ.get("UK2GTFS_DATA")
+        or os.environ.get("UKTRANSIT_DATA_DIRECTORY")
+        or "D:/OneDrive - University of Leeds/Data/UK2GTFS")
 BODS = DATA + "/OpenBusData/TransXchange/20261003/bodds_archive_20261003.zip"
 
 idx_dir, out_dir = sys.argv[1], sys.argv[2]

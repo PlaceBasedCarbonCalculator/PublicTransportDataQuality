@@ -51,9 +51,13 @@ link_dir <- function(from, to) {
   if (!dir.exists(from)) { message("missing, skipped: ", from); return(invisible(FALSE)) }
   if (dir.exists(to)) return(invisible(TRUE))
   dir.create(dirname(to), recursive = TRUE, showWarnings = FALSE)
-  ok <- Sys.junction(normalizePath(from), to)
-  if (!ok) stop("could not create junction ", to)
-  message("junction ", to)
+  if (.Platform$OS.type == "windows") {
+    ok <- Sys.junction(normalizePath(from), to)
+  } else {
+    ok <- file.symlink(normalizePath(from), to)
+  }
+  if (!ok) stop("could not link directory ", from, " -> ", to)
+  message("linked dir ", to)
   invisible(ok)
 }
 

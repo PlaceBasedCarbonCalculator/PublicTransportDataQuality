@@ -52,6 +52,28 @@ External inputs are configured in the sibling's `R/config.R`: the raw
 timetable archive is read-only, and setting `UK2GTFS_DATA` overrides its
 location. The plain zone polygons are cached in `input/`.
 
+### Cross-platform & standalone setup
+
+When running on Linux/macOS or outside the original PBCC build tree:
+
+- **Archive root:** Set `UK2GTFS_DATA` (or `UKTRANSIT_DATA_DIRECTORY`) to the
+  directory containing the raw timetable archives; standalone helper scripts in
+  `scripts/` fall back to the original Windows path when unset.
+- **Feed staging:** `scripts/stage_series_feeds.R` creates hard links for
+  files and uses `Sys.junction()` on Windows or `file.symlink()` on Unix
+  systems for cached directories.
+- **Plain zone polygons:** If `../build/_targets/objects/bounds_lsoa_GB_full`
+  is unavailable, build `input/GB_LSOA_2021_22_plain.Rds` (43,064 EPSG:27700
+  LSOA21/DZ22 zones) from public ONS and Scottish Government boundaries via:
+  ```sh
+  EW_LSOA21_PATH=/path/to/LSOA_2021_EW_BGC.geojson \
+  SC_DZ22_PATH=/path/to/SG_DataZoneBdry_2022.gpkg \
+  Rscript scripts/build_plain_zones_local.R
+  ```
+- **UK2GTFS cache check:** `Rscript scripts/check_uk2gtfs_data.R` checks
+  `UK2GTFS`'s user cache directory (`UK2GTFS >= 0.4.2`) before falling back to
+  installed `extdata`.
+
 ## Reports
 
 - [reports/bus_source_comparison.md](reports/bus_source_comparison.md) — a
