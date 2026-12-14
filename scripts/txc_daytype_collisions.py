@@ -29,7 +29,9 @@ import sys
 import zipfile
 import xml.etree.ElementTree as ET
 
-DATA = "D:/OneDrive - University of Leeds/Data/UK2GTFS"
+DATA = (os.environ.get("UK2GTFS_DATA")
+        or os.environ.get("UKTRANSIT_DATA_DIRECTORY")
+        or "D:/OneDrive - University of Leeds/Data/UK2GTFS")
 TNDS_GLOB = DATA + "/TransXChange/data_20261002/TNDSV2.5/*.zip"
 BODS_ZIP = (DATA + "/OpenBusData/TransXchange/20261003/"
             "bodds_archive_20261003.zip")

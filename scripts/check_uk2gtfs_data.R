@@ -38,7 +38,10 @@ if (!identical(as.logical(opt), FALSE)) {
        ", not FALSE - workers may re-download and clobber the data")
 }
 
-d <- system.file("extdata", package = "UK2GTFS")
+d <- tryCatch(UK2GTFS:::uk2gtfs_data_dir(), error = function(e) "")
+if (!nzchar(d) || !file.exists(file.path(d, "naptan_replace.rda"))) {
+  d <- system.file("extdata", package = "UK2GTFS")
+}
 if (!nzchar(d) || !dir.exists(d)) {
   note("UK2GTFS extdata directory not found")
 } else {
