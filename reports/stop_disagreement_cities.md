@@ -33,8 +33,8 @@ Table: Bus departures on Thursday 19 November 2026 summed over every stop in eac
 
 |City          |  Stops| bustimes.org|      TNDS| BODS TransXChange| BODS GTFS|
 |:-------------|------:|------------:|---------:|-----------------:|---------:|
-|West Midlands | 11,345|      854,385|   877,253|           885,737| 1,668,693|
 |London        | 19,056|    4,016,406| 4,048,232|           186,271| 4,261,665|
+|West Midlands | 11,345|      854,385|   877,253|           885,737| 1,668,693|
 
 
 Table: Share of each city's served stops in each category
