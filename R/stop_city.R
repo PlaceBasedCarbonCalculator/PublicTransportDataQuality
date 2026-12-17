@@ -24,7 +24,7 @@
 stop_city_snapshot <- function() {
   list(ref = "2026-11-19", snapshot_date = "2026-11-18",
        tnds = "gtfs/tnds_20261118_merged.zip",
-       bods_gtfs = "OpenBusData/GTFS/20261118/itm_all_gtfs.zip",
+       bods_gtfs = "BODS/GTFS/2026-11-18/itm_all_gtfs.zip",
        bods_txc = "gtfs/bods_txc_20261118.zip")
 }
 
@@ -46,7 +46,7 @@ stop_city_snapshot_1120 <- function() {
        tndsblend = "gtfs/tnds_20261118_blend_naptan_fill_merged.zip",
        bods_txc = "gtfs/bods_txc_20261118_naptan_fill.zip",
        bods_coach = "gtfs/bods_coach_20261118_naptan_fill.zip",
-       bods_gtfs = "OpenBusData/GTFS/20261118/itm_all_gtfs.zip")
+       bods_gtfs = "BODS/GTFS/2026-11-18/itm_all_gtfs.zip")
 }
 
 #' The second run's day

@@ -2,8 +2,8 @@
 
     python -I scripts/stop_locations/txc_stop_points.py <out dir> <source>=<zip or folder> ...
 
-    e.g. tnds21=".../data_20261118"  tnds25=".../data_20261118/TNDSV2.5"
-         bods_txc=".../bodds_archive_20261118.zip"
+    e.g. tnds21="localdata/TNDS/2026-11-18"  tnds25="localdata/TNDS/2026-11-18/TNDSV2.5"
+         bods_txc="localdata/BODS/TransXchange/2026-11-18/bodds_archive_20261118.zip"
 
 A source is a folder of zips (each zip one region, read in turn) or a single
 zip; zips nested inside zips (the BODS archive) are opened in memory. For

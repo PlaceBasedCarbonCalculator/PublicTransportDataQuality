@@ -20,6 +20,11 @@
 # the same names they have there, so a reconversion in the sibling repo
 # followed by re-staging invalidates exactly what it used to.
 #
+# Raw inputs are read from localdata/ (filled by scripts/stage_localdata.R;
+# .Rprofile points the shared data root there), with YYYY-MM-DD snapshot
+# folders in the SCRAPE_dft archive layout - see R/raw_data.R and
+# localdata/README.md.
+#
 # Run with run.R or targets::tar_make().
 
 library(targets)
@@ -137,23 +142,23 @@ list(
   # zone-level gap analysis, but it is no longer a comparison year. The BODS
   # TransXChange change archives are converted here (the archive file name
   # does not always match its folder, hence the explicit `archive`).
-  tar_target(bods_txc_2022, convert_bods_txc("20221102", txc_cal, naptan,
+  tar_target(bods_txc_2022, convert_bods_txc_raw("20221102", txc_cal, naptan,
                                              archive = "bodds_archive_20221102.zip",
                                              filter_date = "2022-11-02",
                                              cfg = cfg_cores(30)), format = "file"),
-  tar_target(bods_txc_2023, convert_bods_txc("20231101", txc_cal, naptan,
+  tar_target(bods_txc_2023, convert_bods_txc_raw("20231101", txc_cal, naptan,
                                              archive = "bodds_archive_20231101.zip",
                                              filter_date = "2023-11-01",
                                              cfg = cfg_cores(30)), format = "file"),
-  tar_target(bods_txc_2024, convert_bods_txc("20241007", txc_cal, naptan,
+  tar_target(bods_txc_2024, convert_bods_txc_raw("20241007", txc_cal, naptan,
                                              archive = "bodds_archive_20241006.zip",
                                              filter_date = "2024-10-07",
                                              cfg = cfg_cores(30)), format = "file"),
-  tar_target(bods_txc_2025, convert_bods_txc("20251006", txc_cal, naptan,
+  tar_target(bods_txc_2025, convert_bods_txc_raw("20251006", txc_cal, naptan,
                                              archive = "bodds_archive_20251005.zip",
                                              filter_date = "2025-10-06",
                                              cfg = cfg_cores(30)), format = "file"),
-  tar_target(bods_txc_2026, convert_bods_txc("20261003", txc_cal, naptan,
+  tar_target(bods_txc_2026, convert_bods_txc_raw("20261003", txc_cal, naptan,
                                              archive = "bodds_archive_20261003.zip",
                                              filter_date = "2026-10-05",
                                              cfg = cfg_cores(30)), format = "file"),
@@ -178,7 +183,7 @@ list(
   #
   # TNDS and BODS GTFS only — see validation_sources() for why the BODS
   # TransXChange archive is not validated against the PDFs.
-  tar_target(tnds_20260726, convert_tnds_snapshot("20260726", txc_cal, naptan,
+  tar_target(tnds_20260726, convert_tnds_snapshot_raw("20260726", txc_cal, naptan,
                                                  cfg = cfg_cores(30)),
              format = "file"),
 
@@ -294,10 +299,10 @@ list(
   # collected in October and November are in force for, with the BODS
   # TransXChange archive converted by UK2GTFS as a third feed. See
   # stop_check_snapshot_nov() and reports/tnds_conversion_audit_stops.md.
-  tar_target(tnds_20261111, convert_tnds_snapshot("20261111", txc_cal, naptan,
+  tar_target(tnds_20261111, convert_tnds_snapshot_raw("20261111", txc_cal, naptan,
                                                  cfg = cfg_cores(30)),
              format = "file"),
-  tar_target(bods_txc_20261111, convert_bods_txc("20261111", txc_cal, naptan,
+  tar_target(bods_txc_20261111, convert_bods_txc_raw("20261111", txc_cal, naptan,
                                                  archive = "bodds_archive_20261111.zip",
                                                  filter_date = "2026-11-11",
                                                  cfg = cfg_cores(30)),
@@ -330,10 +335,10 @@ list(
   # London and the West Midlands on one day (Thu 19 Nov 2026), from snapshots
   # all taken on 18 November, with bustimes.org as a third rendering of the
   # same timetables. See R/stop_city.R and scripts/bustimes/.
-  tar_target(tnds_20261118, convert_tnds_snapshot("20261118", txc_cal, naptan,
+  tar_target(tnds_20261118, convert_tnds_snapshot_raw("20261118", txc_cal, naptan,
                                                  cfg = cfg_cores(30)),
              format = "file"),
-  tar_target(bods_txc_20261118, convert_bods_txc("20261118", txc_cal, naptan,
+  tar_target(bods_txc_20261118, convert_bods_txc_raw("20261118", txc_cal, naptan,
                                                  archive = "bodds_archive_20261118.zip",
                                                  filter_date = "2026-11-18",
                                                  cfg = cfg_cores(30)),
@@ -564,7 +569,7 @@ list(
   tar_target(stop_location_quality,
              stop_location_analysis(
                stop_location_points, naptan, naptan_raw_20261119,
-               resolve_feed_path("OpenBusData/GTFS/20261118/itm_all_gtfs.zip"),
+               resolve_feed_path("BODS/GTFS/2026-11-18/itm_all_gtfs.zip"),
                conversions = list(
                  tnds25 = conversion_stop_reports(tnds25_20261118_nf,
                    "tnds_20261118_v25_naptan_fill"),

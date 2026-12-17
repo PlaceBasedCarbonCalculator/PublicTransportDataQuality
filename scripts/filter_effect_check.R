@@ -88,7 +88,7 @@ if (is.null(before) || !length(after)) quit(save = "no")
 # split between "fewer went in" and "fewer were thrown away".
 cfg <- load_cfg()
 n_in <- function(snapshot, edition, region) {
-  src <- file.path(cfg$data_root, "TransXChange", paste0("data_", snapshot))
+  src <- file.path(cfg$data_root, "TNDS", snapshot_folder(snapshot))
   z <- if (edition == "2.5") file.path(src, "TNDSV2.5", paste0(region, ".zip"))
        else file.path(src, paste0(region, ".zip"))
   if (!file.exists(z)) return(NA_integer_)
@@ -103,7 +103,7 @@ a <- after[, list(snapshot, region, edition_a = edition,
 m <- merge(b, a, by = c("snapshot", "region"))
 if (!nrow(m)) { message("no region matched between the two logs"); quit(save = "no") }
 
-message("sizing ", nrow(m), " archive pairs (reads zip indexes, slow on OneDrive)")
+message("sizing ", nrow(m), " archive pairs (reads zip indexes)")
 m[, in_b := mapply(n_in, snapshot, "2.1", region)]
 m[, in_a := mapply(n_in, snapshot, edition_a, region)]
 m[, `:=`(d_in = in_a - in_b, d_removed = removed_a - removed_b,

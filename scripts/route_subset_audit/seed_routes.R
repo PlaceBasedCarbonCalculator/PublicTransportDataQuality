@@ -16,7 +16,8 @@ noc <- targets::tar_read(noc)
 feeds <- c(tnds = "data/stop_gap/stopfreq_tnds_nov.Rds",
            bods_txc = "data/stop_gap/stopfreq_bods_txc_nov.Rds",
            bods_gtfs = "data/stop_gap/stopfreq_bods_gtfs_nov.Rds")
-bods_gtfs_zip <- "D:/OneDrive - University of Leeds/Data/UK2GTFS/OpenBusData/GTFS/20261111/itm_all_gtfs.zip"
+bods_gtfs_zip <- file.path(Sys.getenv("UK2GTFS_DATA", "localdata"),
+                           "BODS/GTFS/2026-11-11/itm_all_gtfs.zip")
 norm_line <- function(x) toupper(gsub("\\s+", "", x))
 
 # ---- per-feed route summaries on the day ---------------------------------

@@ -11,7 +11,7 @@ region <- if (length(args) >= 1) args[1] else "EA"
 cores <- if (length(args) >= 2) as.integer(args[2]) else 20L
 source("../PublicTransportAnalysis/R/config.R")
 cfg <- load_cfg()
-src <- file.path(cfg$data_root, "TransXChange", "data_20261118", "TNDSV2.5",
+src <- file.path(cfg$data_root, "TNDS", "2026-11-18", "TNDSV2.5",
                  paste0(region, ".zip"))
 naptan <- targets::tar_read(naptan)
 cal <- targets::tar_read(txc_cal)

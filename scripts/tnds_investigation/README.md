@@ -1,7 +1,7 @@
 # TNDS conversion investigation
 
 Scripts behind `reports/tnds_conversion_investigation.md`. They go back to the
-raw TransXChange of the TNDS snapshot `data_20260726` (both the 2.1 files and
+raw TransXChange of the TNDS snapshot `TNDS/2026-07-26` (both the 2.1 files and
 the `TNDSV2.5/` files) and check the zone counts that disagreed with the
 published timetables in `reports/pdf_validation.md`. Python only (pandas); no
 R and no UK2GTFS needed.
@@ -136,7 +136,7 @@ Unzip the South East region of the TNDS snapshot and filter the X30 files:
 
 ```r
 d <- file.path(tempdir(), "se")
-unzip(file.path(Sys.getenv("UK2GTFS_DATA"), "TransXChange/data_20260726/SE.zip"),
+unzip(file.path(Sys.getenv("UK2GTFS_DATA"), "TNDS/2026-07-26/SE.zip"),
       exdir = d)
 x30 <- list.files(d, "^SE_FG_FESX_X30_", full.names = TRUE, recursive = TRUE)
 kept <- UK2GTFS::txc_filter_files(x30, date = as.Date("2026-07-26"))

@@ -19,8 +19,8 @@ SNAP <- "20260726"
 REF <- as.Date("2026-07-26")
 WIN <- c("2026-07-27", "2026-08-23")
 TNDS <- file.path(cfg$gtfs_dir, "tnds_20260726_merged.zip")
-BODS <- file.path(cfg$data_root, "OpenBusData/GTFS/20260726/itm_all_gtfs.zip")
-TXC_DIR <- file.path(cfg$data_root, "TransXChange", paste0("data_", SNAP))
+BODS <- file.path(cfg$data_root, "BODS/GTFS/2026-07-26/itm_all_gtfs.zip")
+TXC_DIR <- file.path(cfg$data_root, "TNDS", snapshot_folder(SNAP))
 REGIONS <- c("EA", "EM", "L", "NE", "NW", "S", "SE", "SW", "W", "WM", "Y")
 out <- list(generated = Sys.time(), snapshot = SNAP, window = WIN)
 

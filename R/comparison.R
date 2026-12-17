@@ -26,8 +26,8 @@
 #'
 #' `ref` is the window reference date, floored to its Monday by
 #' study_window(); all three sources of a year are counted over that one
-#' window. `bods_txc` names the feed convert_bods_txc() writes, `tnds` the
-#' feed convert_tnds_snapshot() writes, and `bods_gtfs` is the DfT feed used
+#' window. `bods_txc` names the feed convert_bods_txc_raw() writes, `tnds` the
+#' feed convert_tnds_snapshot_raw() writes, and `bods_gtfs` is the DfT feed used
 #' as supplied (a path under cfg$data_root).
 #'
 #' The DfT's national GTFS changed character between the 2024 and 2026
@@ -55,20 +55,20 @@ comparison_snapshots <- function() {
     `2022` = list(ref = "2022-11-02",
                   tnds = "gtfs/tnds_20221102_merged.zip",
                   bods_txc = "gtfs/bods_txc_20221102.zip",
-                  bods_gtfs = "OpenBusData/GTFS/20221102/itm_all_gtfs.zip"),
+                  bods_gtfs = "BODS/GTFS/2022-11-02/itm_all_gtfs.zip"),
     `2023` = list(ref = "2023-11-01",
                   tnds = "gtfs/tnds_20231101_merged.zip",
                   bods_txc = "gtfs/bods_txc_20231101.zip",
-                  bods_gtfs = "OpenBusData/GTFS/20231101/itm_all_gtfs.zip"),
+                  bods_gtfs = "BODS/GTFS/2023-11-01/itm_all_gtfs.zip"),
     `2024` = list(ref = "2024-10-07",
                   tnds = "gtfs/tnds_20241004_merged.zip",
                   bods_txc = "gtfs/bods_txc_20241007.zip",
-                  bods_gtfs = "OpenBusData/GTFS/20241007/itm_all_gtfs.zip"),
+                  bods_gtfs = "BODS/GTFS/2024-10-07/itm_all_gtfs.zip"),
     # 2025: the extraction date is itself a Monday, so nothing to correct.
     `2025` = list(ref = "2025-10-06",
                   tnds = "gtfs/tnds_20251003_merged.zip",
                   bods_txc = "gtfs/bods_txc_20251006.zip",
-                  bods_gtfs = "OpenBusData/GTFS/20251006/itm_all_gtfs.zip"),
+                  bods_gtfs = "BODS/GTFS/2025-10-06/itm_all_gtfs.zip"),
     # 2026: the October snapshots, extracted Friday 2 October (TNDS) and
     # Saturday 3 October (both BODS datasets). The DfT's GTFS still carries no
     # history, so the window opens on the first Monday on or after the
@@ -86,7 +86,7 @@ comparison_snapshots <- function() {
     `2026` = list(ref = "2026-10-05", snapshot_date = "2026-10-03",
                   tnds = "gtfs/tnds_20261002_merged.zip",
                   bods_txc = "gtfs/bods_txc_20261003.zip",
-                  bods_gtfs = "OpenBusData/GTFS/20261003/itm_all_gtfs.zip")
+                  bods_gtfs = "BODS/GTFS/2026-10-03/itm_all_gtfs.zip")
   )
 }
 
@@ -114,7 +114,7 @@ comparison_snapshots <- function() {
 validation_snapshot <- function() {
   list(ref = "2026-07-27", snapshot_date = "2026-07-26",
        tnds = "gtfs/tnds_20260726_merged.zip",
-       bods_gtfs = "OpenBusData/GTFS/20260726/itm_all_gtfs.zip")
+       bods_gtfs = "BODS/GTFS/2026-07-26/itm_all_gtfs.zip")
 }
 
 #' Windows the validation counts over
