@@ -123,7 +123,7 @@ tnds_edition_choose <- function(src, edition = c("2.5", "2.1", "blend"),
 #' @param date the day a file must be operating on to count as active
 #' @return the comparison folder
 tnds_blend_zips <- function(snapshot, date, cfg = load_cfg()) {
-  src <- file.path(cfg$data_root, "TransXChange", paste0("data_", snapshot))
+  src <- raw_dir("tnds", snapshot, cfg)
   out <- file.path("data", "tnds_editions", snapshot)
   zdir <- file.path(cfg$gtfs_dir, "cache", paste0("tnds_", snapshot, "_blend_src"))
   if (!file.exists(file.path(out, "blend_added.csv")) ||
@@ -144,7 +144,7 @@ tnds_blend_zips <- function(snapshot, date, cfg = load_cfg()) {
 convert_tnds_edition <- function(snapshot, cal, naptan, cfg = load_cfg(),
                                  edition = "2.5",
                                  stop_locations = "naptan_fill") {
-  src <- file.path(cfg$data_root, "TransXChange", paste0("data_", snapshot))
+  src <- raw_dir("tnds", snapshot, cfg)
   ed <- tnds_edition_choose(src, edition,
                             blend_dir = file.path(cfg$gtfs_dir, "cache",
                                                   paste0("tnds_", snapshot,
@@ -171,11 +171,11 @@ convert_tnds_edition <- function(snapshot, cal, naptan, cfg = load_cfg(),
   write_repo_gtfs(merged, paste0("tnds_", snapshot, tag, "_merged"))
 }
 
-#' convert_bods_txc() with a stop_locations choice
+#' convert_bods_txc_raw() with a stop_locations choice
 convert_bods_txc_sl <- function(snapshot, cal, naptan, archive, filter_date,
                                 cfg = load_cfg(),
                                 stop_locations = "naptan_fill") {
-  src <- file.path(cfg$data_root, "OpenBusData/TransXchange", snapshot, archive)
+  src <- file.path(raw_dir("bods_txc", snapshot, cfg), archive)
   tag <- stop_location_tag(stop_locations)
   cache <- file.path(cfg$gtfs_dir, "cache",
                      paste0("bods_txc_", snapshot, tag, "_full.zip"))
@@ -200,7 +200,7 @@ convert_bods_txc_sl <- function(snapshot, cal, naptan, archive, filter_date,
 convert_bods_coach_sl <- function(snapshot, cal, naptan, cfg = load_cfg(),
                                   stop_locations = "naptan_fill") {
   tag <- stop_location_tag(stop_locations)
-  src <- file.path(cfg$data_root, "OpenBusData/Coach", snapshot, "TxC-2.4.zip")
+  src <- file.path(raw_dir("bods_coach", snapshot, cfg), "TxC-2.4.zip")
   cache <- file.path(cfg$gtfs_dir, "cache",
                      paste0("bods_coach_", snapshot, tag, ".zip"))
   snap_date <- lubridate::ymd(snapshot)

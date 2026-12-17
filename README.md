@@ -48,9 +48,42 @@ source("scripts/stage_series_feeds.R")   # after any series reconversion there
 targets::tar_make()                      # or: Rscript run.R
 ```
 
-External inputs are configured in the sibling's `R/config.R`: the raw
-timetable archive is read-only, and setting `UK2GTFS_DATA` overrides its
-location. The plain zone polygons are cached in `input/`.
+## Input data
+
+Nothing is read from anyone's own drive. The pipeline's inputs are:
+
+- **`localdata/`**: the raw timetable downloads, about 31 GB. These are the
+  TNDS snapshots, the BODS TransXChange archives, the DfT's BODS GTFS feeds
+  and the BODS coach feed. The folder keeps the layout of the shared raw
+  archive (SCRAPE_dft `data/Archive/raw`: `TNDS/`, `BODS/TransXchange/`,
+  `BODS/GTFS/`, `BODS/Coach/`), with one `YYYY-MM-DD` folder per snapshot. It is not committed:
+  only [localdata/MANIFEST.csv](localdata/MANIFEST.csv) (every file and its
+  size) and [localdata/README.md](localdata/README.md) are. Fill it with
+  `Rscript scripts/stage_localdata.R [source_root]`, which copies and checks
+  every file in the manifest and can be re-run to resume or verify a copy.
+  `.Rprofile` points the shared `load_cfg()$data_root` here by setting
+  `UK2GTFS_DATA`. This affects this repo only; the sibling repo keeps its
+  own data root.
+- **`input/`**: the plain LSOA21/DZ22 zone polygons
+  (`GB_LSOA_2021_22_plain.Rds`), cached from the PlaceBasedCarbonCalculator
+  build. They are not committed. A collaborator without `../build` needs a
+  copy of the file placed in `input/`.
+- **`gtfs/tnds_20XX_merged.zip`**: the published-series feeds, converted by
+  the sibling repo and hard-linked in by `scripts/stage_series_feeds.R`.
+- **Live downloads made by targets**: NaPTAN, the National Operator Codes and
+  the bank-holiday calendar. These have `cue = never`, so a refresh happens
+  only when you invalidate them on purpose.
+- **Fixed inputs committed under `data/`**: the published timetables, the
+  bustimes.org scrapes and the stop-location scans.
+
+Snapshot ids stay compact (`"20261118"`) in target, cache and output names.
+`raw_dir()` in [R/raw_data.R](R/raw_data.R) maps a source and snapshot id to
+its raw folder (`snapshot_folder()` in the sibling's `R/config.R` gives the
+`YYYY-MM-DD` name). The sibling repo still reads an older layout of the same
+archive (`TransXChange/`, `OpenBusData/`), so the two conversions that read
+raw folders directly, TNDS and BODS TransXChange, are repeated there as
+`convert_tnds_snapshot_raw()` and `convert_bods_txc_raw()`. Keep them in step
+with the sibling's `convert_tnds_snapshot()` and `convert_bods_txc()`.
 
 ## Reports
 
@@ -209,6 +242,7 @@ R/comparison.R           three-source bus comparison, 2022-2026
 R/convert_combined.R     TNDS + BODS TransXChange, one source chosen per service
 R/convert_copies.R       cross-file copy rule and the filtering-rules report
 R/convert_editions.R     TNDS editions and naptan_fill stop locations
+R/raw_data.R             raw folder layout; TNDS and BODS TXC conversions
 R/route_match.R          matching a service across sources by number and stops
 R/lsoa_gap.R             zone-level TNDS vs BODS GTFS disagreement and verdicts
 R/stop_gap.R             stop-level disagreement
@@ -222,6 +256,7 @@ reports/                 reports (Rmd sources + rendered md + figures)
 scripts/                 standalone analyses, scrapers and audits
 data/                    analysis outputs, published timetables, scrapes
 gtfs/                    GTFS converted here + hard links to the series (ignored)
+localdata/               raw input data (ignored; manifest + README committed)
 input/                   plain zone polygons (ignored)
 backups/, logs/          pre-rebuild backups and run logs (ignored)
 ```

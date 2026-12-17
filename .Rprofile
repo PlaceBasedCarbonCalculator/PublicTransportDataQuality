@@ -29,3 +29,12 @@
 # then confirm naptan_replace is 503 rows and is NOT identical to
 # naptan_missing before converting anything.
 options(UK2GTFS_opt_updateCachedDataOnLibaryLoad = FALSE)
+
+# Raw input data lives in localdata/ inside this repo (see localdata/README.md),
+# not on anyone's own drive. The shared load_cfg() in ../PublicTransportAnalysis
+# takes its data_root from UK2GTFS_DATA, so setting it here points this repo -
+# and only this repo - at the local copy without editing load_cfg(), which
+# every target reaches. Absolute, so parallel workers and the Python helpers
+# called from R resolve it whatever their working directory.
+Sys.setenv(UK2GTFS_DATA = normalizePath("localdata", winslash = "/",
+                                        mustWork = FALSE))

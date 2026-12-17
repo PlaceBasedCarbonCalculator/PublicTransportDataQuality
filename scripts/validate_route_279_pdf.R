@@ -37,7 +37,7 @@ FEEDS <- list(
     zip = "gtfs/bods_txc_20260204.zip",
     routes = c(`BODS TXC` = "693")),
   bods_gtfs = list(
-    zip = file.path(cfg$data_root, "OpenBusData/GTFS/20260204/itm_all_gtfs.zip"),
+    zip = file.path(cfg$data_root, "BODS/GTFS/2026-02-04/itm_all_gtfs.zip"),
     routes = c(`BODS GTFS OP839` = "138482", `BODS GTFS OP401` = "10003"))
 )
 

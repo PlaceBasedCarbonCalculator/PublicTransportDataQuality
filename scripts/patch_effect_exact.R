@@ -31,7 +31,7 @@ ncores <- if (length(args) >= 2) as.integer(args[2]) else 6L
 only <- if (length(args) >= 3) args[-(1:2)] else NULL
 
 cfg <- load_cfg()
-src <- file.path(cfg$data_root, "TransXChange", paste0("data_", snapshot))
+src <- file.path(cfg$data_root, "TNDS", snapshot_folder(snapshot))
 snap_date <- lubridate::ymd(snapshot)
 
 # The 2.1 archives, which is what the old log's removals were counted on.

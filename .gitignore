@@ -7,6 +7,12 @@ input/
 # GTFS feeds converted by the pipeline (rebuilt from raw data)
 gtfs/
 
+# Raw input data (~31 GB; filled by scripts/stage_localdata.R). Only the
+# manifest and README are committed.
+localdata/*
+!localdata/README.md
+!localdata/MANIFEST.csv
+
 # (data/ is committed here: analysis outputs, published timetables, scrapes)
 
 # Logs

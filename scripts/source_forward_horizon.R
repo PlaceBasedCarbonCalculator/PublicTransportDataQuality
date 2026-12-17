@@ -141,7 +141,7 @@ sources <- list(
                     pattern = "[.]zip$", full.names = TRUE),
   bods_txc = file.path(cfg$gtfs_dir, "cache", "bods_txc_20261003_full.zip"),
   bods_gtfs = file.path(cfg$data_root,
-                        "OpenBusData/GTFS/20261003/itm_all_gtfs.zip")
+                        "BODS/GTFS/2026-10-03/itm_all_gtfs.zip")
 )
 
 curves <- list(); svc_tables <- list()

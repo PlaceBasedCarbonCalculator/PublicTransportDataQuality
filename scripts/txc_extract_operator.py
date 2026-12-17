@@ -10,8 +10,11 @@ import os
 import sys
 import zipfile
 
-DATA = "D:/OneDrive - University of Leeds/Data/UK2GTFS"
-BODS = DATA + "/OpenBusData/TransXchange/20261003/bodds_archive_20261003.zip"
+# Raw data root: UK2GTFS_DATA if set (the repo's .Rprofile sets it for R),
+# otherwise localdata/ in this repo. See localdata/README.md.
+DATA = os.environ.get("UK2GTFS_DATA") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "localdata")
+BODS = DATA + "/BODS/TransXchange/2026-10-03/bodds_archive_20261003.zip"
 
 idx_dir, out_dir = sys.argv[1], sys.argv[2]
 WANT = set(sys.argv[3].split(","))

@@ -29,9 +29,12 @@ import sys
 import zipfile
 import xml.etree.ElementTree as ET
 
-DATA = "D:/OneDrive - University of Leeds/Data/UK2GTFS"
-TNDS_GLOB = DATA + "/TransXChange/data_20261002/TNDSV2.5/*.zip"
-BODS_ZIP = (DATA + "/OpenBusData/TransXchange/20261003/"
+# Raw data root: UK2GTFS_DATA if set (the repo's .Rprofile sets it for R),
+# otherwise localdata/ in this repo. See localdata/README.md.
+DATA = os.environ.get("UK2GTFS_DATA") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "localdata")
+TNDS_GLOB = DATA + "/TNDS/2026-10-02/TNDSV2.5/*.zip"
+BODS_ZIP = (DATA + "/BODS/TransXchange/2026-10-03/"
             "bodds_archive_20261003.zip")
 
 WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]

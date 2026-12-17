@@ -348,7 +348,7 @@ stop_doc_verdict <- function(rt, rb, tol = 0.15) {
 stop_check_snapshot_nov <- function() {
   list(ref = "2026-11-16", snapshot_date = "2026-11-11",
        tnds = "gtfs/tnds_20261111_merged.zip",
-       bods_gtfs = "OpenBusData/GTFS/20261111/itm_all_gtfs.zip",
+       bods_gtfs = "BODS/GTFS/2026-11-11/itm_all_gtfs.zip",
        bods_txc = "gtfs/bods_txc_20261111.zip")
 }
 
